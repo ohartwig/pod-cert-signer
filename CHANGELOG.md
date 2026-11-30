@@ -1,3 +1,9 @@
+## [0.4.87](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.4.86...v0.4.87) (2026-11-30)
+
+### :repeat: Chores
+
+* **deps:** update dependency registry.ole-hartwig.eu/devops/images/franken-php/ci to v3.3.66-8.5 ([ed7140a](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/ed7140a77d0056f369ca6fd4c5e3592e82da651b))
+
 ## [0.4.86](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.4.85...v0.4.86) (2026-11-30)
 
 ### :repeat: Continuous Integrations
