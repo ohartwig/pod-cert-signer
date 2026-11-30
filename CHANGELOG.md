@@ -1,3 +1,13 @@
+## [0.4.86](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.4.85...v0.4.86) (2026-11-30)
+
+### :repeat: Continuous Integrations
+
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 9f9d880 ([a520335](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/a520335cc253f0bd0f8c85a3d6534210528777c1))
+
+### :repeat: Chores
+
+* **deps:** update lefthook hook images ([9a9b2e2](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/9a9b2e23d111c6febd5ac2ce7a6ffa0af6b6db89))
+
 ## [0.4.85](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.4.84...v0.4.85) (2026-11-29)
 
 ### :repeat: Chores
