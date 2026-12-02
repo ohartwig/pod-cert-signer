@@ -1,3 +1,9 @@
+## [0.4.92](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.4.91...v0.4.92) (2026-12-02)
+
+### :bug: Fixes
+
+* **deps:** update module github.com/aws/aws-sdk-go-v2/config to v1.33.24 ([03b7119](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/03b71193fcc4788202ed407c15039d639bb7b778))
+
 ## [0.4.91](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.4.90...v0.4.91) (2026-12-02)
 
 ### :bug: Fixes
