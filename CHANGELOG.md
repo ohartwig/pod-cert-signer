@@ -1,3 +1,17 @@
+## [0.4.91](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.4.90...v0.4.91) (2026-12-02)
+
+### :bug: Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([f710e8c](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/f710e8c3917d9ef38fe53649b5c8bbfb17b8b949))
+
+### :repeat: Continuous Integrations
+
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 63445ba ([0688238](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/06882380632e52ed4915402a6462394fd1d28639))
+
+### :repeat: Chores
+
+* **deps:** update registry.opensuse.org/opensuse/tumbleweed:latest docker digest to b4059a4 ([dd6e114](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/dd6e11432a700c1c5d6c7ef23ad1ecc192ca79ca))
+
 ## [0.4.90](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.4.89...v0.4.90) (2026-12-01)
 
 ### :repeat: Chores
