@@ -1,3 +1,13 @@
+## [0.4.93](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.4.92...v0.4.93) (2026-12-02)
+
+### :bug: Fixes
+
+* **deps:** update module github.com/aws/aws-sdk-go-v2/config to v1.33.25 ([c1861ff](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/c1861fff55c26e9e56277216f06b32e0cd808cea))
+
+### :repeat: Chores
+
+* **deps:** update registry.opensuse.org/opensuse/tumbleweed:latest docker digest to 4f36514 ([edcdeae](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/edcdeae7cdc79b08a0e5c933b26fa0db372bdef3))
+
 ## [0.4.92](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.4.91...v0.4.92) (2026-12-02)
 
 ### :bug: Fixes
