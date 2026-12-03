@@ -1,3 +1,9 @@
+## [0.5.0](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.4.96...v0.5.0) (2026-12-03)
+
+### :sparkles: Features
+
+* **kmssigner:** sign with ECC_NIST_P384 keys (ECDSA_SHA_384) ([ed4ff80](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/ed4ff80fb594f36b3729e8aee592cf4eb6b74169))
+
 ## [0.4.96](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.4.95...v0.4.96) (2026-12-03)
 
 ### :repeat: Chores
