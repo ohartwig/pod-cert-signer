@@ -4,6 +4,7 @@
 package issuer_test
 
 import (
+	"context"
 	"crypto"
 	"crypto/ecdsa"
 	"crypto/ed25519"
@@ -13,11 +14,14 @@ import (
 	"errors"
 	"math/big"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
 	"github.com/ohartwig/pod-cert-signer/ca"
+	"github.com/ohartwig/pod-cert-signer/fake/kmsfake"
 	"github.com/ohartwig/pod-cert-signer/issuer"
+	"github.com/ohartwig/pod-cert-signer/kmssigner"
 	"github.com/ohartwig/pod-cert-signer/policy"
 )
 
@@ -334,5 +338,50 @@ func TestPermittedDNSAgreesWithX509(t *testing.T) {
 		if x509ok, ours := verr == nil, policy.PermittedDNS(name, domains); x509ok != ours {
 			t.Errorf("%q: crypto/x509 says %v (%v), policy.PermittedDNS says %v", name, x509ok, verr, ours)
 		}
+	}
+}
+
+// A P-384 CA behind KMS issues a P-384 pod certificate: the leaf is signed
+// ECDSA with SHA-384 and verifies against the CA, the path a rotated CA
+// takes (2026-12-03).
+func TestAP384KMSCAIssuesAVerifyingLeaf(t *testing.T) {
+	pol := strings.Replace(testPolicy, `"keyTypes": ["ECDSAP256", "ED25519"]`, `"keyTypes": ["ECDSAP384"]`, 1)
+	p, err := policy.Parse([]byte(pol))
+	if err != nil {
+		t.Fatal(err)
+	}
+	signer, err := kmssigner.New(context.Background(), kmsfake.NewP384(), "alias/test-p384")
+	if err != nil {
+		t.Fatal(err)
+	}
+	der, err := ca.New(signer, "test workload CA P-384", p.TrustDomain, nil, now, 5*365*24*time.Hour)
+	if err != nil {
+		t.Fatal(err)
+	}
+	caCert, _ := x509.ParseCertificate(der)
+	is := &issuer.Issuer{Policy: p, CA: issuer.CA{Cert: caCert, Signer: signer}}
+	podKey, _ := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
+	got, err := is.Issue(issuer.Request{
+		Namespace: "monitoring", ServiceAccountName: "lapi",
+		StubPKCS10Request: stubCSR(t, podKey),
+		UserAnnotations:   map[string]string{"example.com/dns-names": "lapi.monitoring.svc"},
+	}, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	leaf, err := x509.ParseCertificate(got.CertificateDER)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if leaf.SignatureAlgorithm != x509.ECDSAWithSHA384 {
+		t.Fatalf("leaf signature algorithm %v, want ECDSAWithSHA384", leaf.SignatureAlgorithm)
+	}
+	roots := x509.NewCertPool()
+	roots.AddCert(caCert)
+	if _, err := leaf.Verify(x509.VerifyOptions{
+		Roots: roots, DNSName: "lapi.monitoring.svc",
+		CurrentTime: now, KeyUsages: []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth},
+	}); err != nil {
+		t.Fatalf("verify: %v", err)
 	}
 }

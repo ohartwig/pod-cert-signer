@@ -22,8 +22,10 @@ kubelet on its node ever held the key for.
 
 ### 1. One CA key in AWS KMS
 
-`ECC_NIST_P256`, usage `SIGN_VERIFY`, signatures `ECDSA_SHA_256` with
-`MessageType: DIGEST`. The key cannot be exported, and every signature is an
+`ECC_NIST_P384` (or `ECC_NIST_P256`), usage `SIGN_VERIFY`, signatures
+`ECDSA_SHA_384` (`ECDSA_SHA_256` for a P-256 key) with `MessageType: DIGEST`.
+The curve fixes the hash: Go's `crypto/x509` signs with SHA-384 for a P-384
+key, and the signer refuses any other digest. The key cannot be exported, and every signature is an
 API call that is logged. Go's `crypto.Signer` hands the signer a digest, which
 maps one-to-one onto `Sign` with `DIGEST`, so the KMS signer is a small
 `crypto.Signer` implementation and nothing else in the code knows about KMS.
@@ -94,7 +96,8 @@ starting while one is being replaced.
 
 ### 8. Classical signatures, on purpose
 
-Leaf and CA signatures are ECDSA P-256. What a future quantum computer
+Leaf and CA signatures are ECDSA, P-384 for new CAs (P-256 for those created
+before 2026-12-03 until they are rotated). What a future quantum computer
 threatens *retroactively* is confidentiality, and that depends on the TLS key
 exchange between the parties, not on the certificate. Signatures only need to
 become quantum-safe once forging them is possible, and with one-day leaves the

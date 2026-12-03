@@ -2,10 +2,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Package kmssigner is the CA key: a crypto.Signer whose private half never
-// leaves AWS KMS (design D1). crypto/x509 hands it a SHA-256 digest; KMS signs
-// that digest with ECDSA_SHA_256 and MessageType DIGEST and returns the
-// signature DER-encoded, which is exactly what x509 expects. Every signature
-// is a KMS call, and so a CloudTrail entry.
+// leaves AWS KMS (design D1). The key is ECC_NIST_P256 or ECC_NIST_P384; the
+// curve fixes the hash. crypto/x509 picks SHA-256 for a P-256 key and SHA-384
+// for a P-384 key, hands the signer that digest, and KMS signs it with
+// ECDSA_SHA_256 or ECDSA_SHA_384 and MessageType DIGEST. The signature comes
+// back DER-encoded, which is exactly what x509 expects. Every signature is a
+// KMS call, and so a CloudTrail entry.
 package kmssigner
 
 import (
@@ -14,7 +16,6 @@ import (
 	"crypto/ecdsa"
 	"crypto/elliptic"
 	"crypto/x509"
-	"errors"
 	"fmt"
 	"io"
 	"time"
@@ -36,12 +37,28 @@ type Signer struct {
 	api     API
 	keyID   string
 	pub     *ecdsa.PublicKey
+	hash    crypto.Hash
+	alg     types.SigningAlgorithmSpec
 	timeout time.Duration
 }
 
-// New reads the key's public half and refuses anything but a P-256 signing
-// key: a key spec mismatch found here is a startup error, not a failed
-// signature on the first request.
+// curves are the key specs a CA key may have, with the curve its public half
+// must be on, the digest x509 hands over for it and the KMS algorithm that
+// signs that digest. P-384 since 2026-12-03 (the owner's decision of
+// 2026-12-01: new trust anchors on P-384); P-256 stays for the CAs that
+// exist until they are rotated.
+var curves = map[types.KeySpec]struct {
+	curve elliptic.Curve
+	hash  crypto.Hash
+	alg   types.SigningAlgorithmSpec
+}{
+	types.KeySpecEccNistP256: {elliptic.P256(), crypto.SHA256, types.SigningAlgorithmSpecEcdsaSha256},
+	types.KeySpecEccNistP384: {elliptic.P384(), crypto.SHA384, types.SigningAlgorithmSpecEcdsaSha384},
+}
+
+// New reads the key's public half and refuses anything but a P-256 or P-384
+// signing key: a key spec mismatch found here is a startup error, not a
+// failed signature on the first request.
 func New(ctx context.Context, api API, keyID string) (*Signer, error) {
 	out, err := api.GetPublicKey(ctx, &kms.GetPublicKeyInput{KeyId: aws.String(keyID)})
 	if err != nil {
@@ -50,18 +67,19 @@ func New(ctx context.Context, api API, keyID string) (*Signer, error) {
 	if out.KeyUsage != types.KeyUsageTypeSignVerify {
 		return nil, fmt.Errorf("kms: key %s has usage %s, want SIGN_VERIFY", keyID, out.KeyUsage)
 	}
-	if out.KeySpec != types.KeySpecEccNistP256 {
-		return nil, fmt.Errorf("kms: key %s has spec %s, want ECC_NIST_P256", keyID, out.KeySpec)
+	c, ok := curves[out.KeySpec]
+	if !ok {
+		return nil, fmt.Errorf("kms: key %s has spec %s, want ECC_NIST_P256 or ECC_NIST_P384", keyID, out.KeySpec)
 	}
 	pub, err := x509.ParsePKIXPublicKey(out.PublicKey)
 	if err != nil {
 		return nil, fmt.Errorf("kms: public key of %s: %w", keyID, err)
 	}
 	ec, ok := pub.(*ecdsa.PublicKey)
-	if !ok || ec.Curve != elliptic.P256() {
-		return nil, fmt.Errorf("kms: public key of %s is %T, want ECDSA P-256", keyID, pub)
+	if !ok || ec.Curve != c.curve {
+		return nil, fmt.Errorf("kms: public key of %s is %T, want ECDSA %s", keyID, pub, c.curve.Params().Name)
 	}
-	return &Signer{api: api, keyID: keyID, pub: ec, timeout: 10 * time.Second}, nil
+	return &Signer{api: api, keyID: keyID, pub: ec, hash: c.hash, alg: c.alg, timeout: 10 * time.Second}, nil
 }
 
 // Public implements crypto.Signer.
@@ -70,11 +88,11 @@ func (s *Signer) Public() crypto.PublicKey { return s.pub }
 // Sign implements crypto.Signer. The random source is unused: KMS draws its
 // own nonce.
 func (s *Signer) Sign(_ io.Reader, digest []byte, opts crypto.SignerOpts) ([]byte, error) {
-	if opts == nil || opts.HashFunc() != crypto.SHA256 {
-		return nil, errors.New("kms: only SHA-256 digests are signed (ECDSA_SHA_256)")
+	if opts == nil || opts.HashFunc() != s.hash {
+		return nil, fmt.Errorf("kms: this key signs %s digests only (%s)", s.hash, s.alg)
 	}
-	if len(digest) != crypto.SHA256.Size() {
-		return nil, fmt.Errorf("kms: digest is %d bytes, want %d", len(digest), crypto.SHA256.Size())
+	if len(digest) != s.hash.Size() {
+		return nil, fmt.Errorf("kms: digest is %d bytes, want %d", len(digest), s.hash.Size())
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), s.timeout)
 	defer cancel()
@@ -82,7 +100,7 @@ func (s *Signer) Sign(_ io.Reader, digest []byte, opts crypto.SignerOpts) ([]byt
 		KeyId:            aws.String(s.keyID),
 		Message:          digest,
 		MessageType:      types.MessageTypeDigest,
-		SigningAlgorithm: types.SigningAlgorithmSpecEcdsaSha256,
+		SigningAlgorithm: s.alg,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("kms: Sign: %w", err)
