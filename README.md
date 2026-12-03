@@ -24,7 +24,7 @@ leaves to the platform) is kept in the operator's handbook under
 
 - Kubernetes 1.37 or later: `PodCertificateRequest` and `ClusterTrustBundle`
   (`certificates.k8s.io/v1`).
-- An AWS KMS key of spec `ECC_NIST_P256` with usage `SIGN_VERIFY`, reachable
+- An AWS KMS key of spec `ECC_NIST_P384` (or `ECC_NIST_P256`) with usage `SIGN_VERIFY`, reachable
   from the signer's pod (for example through IRSA, or any credential the AWS
   SDK's default chain finds).
 
@@ -88,9 +88,10 @@ awk '/-----BEGIN/{b=""} {b=b $0} /-----END/{print b}' ca.crt | sort | sha256sum
 
 ## Quick start
 
-1. **KMS key and permissions.** Create a key with spec `ECC_NIST_P256`, usage
+1. **KMS key and permissions.** Create a key with spec `ECC_NIST_P384`, usage
    `SIGN_VERIFY`. The signer needs `kms:GetPublicKey`, `kms:DescribeKey` and
-   `kms:Sign`, the last restricted to `ECDSA_SHA_256` over a `DIGEST`:
+   `kms:Sign`, the last restricted to `ECDSA_SHA_384` over a `DIGEST`
+   (`ECDSA_SHA_256` for a P-256 key):
    [`examples/iam-policy.json`](examples/iam-policy.json).
 2. **CA certificate.** Once per key, with credentials for the key:
 
