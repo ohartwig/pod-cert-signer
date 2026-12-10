@@ -1,3 +1,31 @@
+## [0.5.6](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.5...v0.5.6) (2026-12-10)
+
+### :bug: Fixes
+
+* **release:** sign-artifact@4, the major that can sign with P-384 ([879acfe](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/879acfe82bca822032cf5bba861e633626287f3a))
+* **release:** cosign.pub is the P-384 signing key ([410bb06](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/410bb063bdac75333935daee044966eaf07ae531))
+* **deps:** update module github.com/aws/aws-sdk-go-v2/config to v1.33.28 ([b80441e](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/b80441e879c5e6e52569f5e5a6fdccb3b9736b16))
+* **deps:** update aws-sdk-go-v2 monorepo ([5c10bcb](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/5c10bcbd449e02352b119977a5d95fa8b1033a3f))
+* **deps:** update dependency registry.ole-hartwig.eu/devops/images/golang to v1.27.5 ([2e279b5](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/2e279b5bbbb8a58ff9458f0bada2ebe691b3fa77))
+* **deps:** update module github.com/aws/aws-sdk-go-v2/config to v1.33.27 ([d6123fb](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/d6123fbd339edf268dc4891f2367831abd9e5416))
+
+### :repeat: Continuous Integrations
+
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 0302ad7 ([f858232](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/f85823292d1425d4ee8df32940c7e0cde4f2eb1e))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 81c3324 ([e62a434](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/e62a434d744076f95d419b7e7307b958ce93bc2d))
+
+### :repeat: Chores
+
+* **deps:** update registry.opensuse.org/opensuse/tumbleweed:latest docker digest to d0f48b4 ([0763bfc](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/0763bfcdbcac81200711ef9873c44c4c89dbe79f))
+* **deps:** update registry.opensuse.org/opensuse/tumbleweed:latest docker digest to 699cad7 ([8e24c5a](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/8e24c5a05c12567f2a0ea78f45a5fa87f98f1544))
+* **deps:** update registry.opensuse.org/opensuse/tumbleweed:latest docker digest to 52f90aa ([e1c87f7](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/e1c87f78913328ee3cfe7078158ce8546bf1298a))
+* **deps:** update registry.opensuse.org/opensuse/tumbleweed:latest docker digest to d3adefa ([612e053](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/612e053f71f7740802715ef5a0d353d64ec17f8c))
+* **deps:** update registry.opensuse.org/opensuse/tumbleweed:latest docker digest to 8415762 ([eaf7aec](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/eaf7aec4faa2fec90d4ab721362c59c6c3d3a9b4))
+* **deps:** update registry.opensuse.org/opensuse/tumbleweed:latest docker digest to 274b072 ([fea163b](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/fea163b94356003a385c3edcbacafafb5e82a8a4))
+* **deps:** update dependency registry.ole-hartwig.eu/devops/images/franken-php/ci to v3.4.18-8.5 ([67ba06b](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/67ba06b89db87258a3f3060827af5a47f3591c98))
+* **deps:** update lefthook hook images ([2e1bb02](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/2e1bb023d52d4cad4f1a27280f8830299b53f6a5))
+* **deps:** update registry.opensuse.org/opensuse/tumbleweed:latest docker digest to 6728926 ([ef0f3d0](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/ef0f3d091c139a4d1544523739f45a46f36ac97e))
+
 ## [0.5.5](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.4...v0.5.5) (2026-12-05)
 
 ### :repeat: Chores
