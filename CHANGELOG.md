@@ -1,3 +1,9 @@
+## [0.5.9](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.8...v0.5.9) (2026-12-11)
+
+### :bug: Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([4252db7](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/4252db708be4d8ec681704175e7f2542afb57f19))
+
 ## [0.5.8](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.7...v0.5.8) (2026-12-11)
 
 ### :repeat: Continuous Integrations
