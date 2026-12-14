@@ -1,3 +1,9 @@
+## [0.5.12](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.11...v0.5.12) (2026-12-14)
+
+### :repeat: Chores
+
+* **deps:** update lefthook hook images ([c446854](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/c4468547f6ee7a48bbfdddff963747b4fbaa0e3b))
+
 ## [0.5.11](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.10...v0.5.11) (2026-12-13)
 
 ### :repeat: Chores
