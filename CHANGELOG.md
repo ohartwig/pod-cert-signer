@@ -1,3 +1,13 @@
+## [0.5.16](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.15...v0.5.16) (2026-12-15)
+
+### :bug: Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([bf11e4b](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/bf11e4bafb44f0757eafba7e88810e04fa619a22))
+
+### :repeat: Continuous Integrations
+
+* the GitHub mirror also runs on a pipeline started by hand ([ac44936](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/ac44936eaf2123f72554ed2d717c5b42827c991d))
+
 ## [0.5.15](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.14...v0.5.15) (2026-12-15)
 
 ### :repeat: Chores
