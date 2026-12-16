@@ -91,22 +91,20 @@ include:
   # history rewritten without the paths that are working material of this
   # instance. Runs last, so a tag cut in this pipeline goes out with it.
   #
-  # GITHUB_MIRROR_TOKEN is a fine-grained token with contents:write on the
-  # mirror repository. Without it neither job exists.
+  # The token for both jobs is a GitHub App installation token minted per job
+  # by OpenBao (token-source openbao); nothing is stored in GitLab.
   - component: ${CI_SERVER_HOST}/devops/ci-cd-components/extension-clean-export/github-mirror@1
     inputs:
       stage: .post
       mirror-target: 'ohartwig/pod-cert-signer'
-      mirror-token-var: 'GITHUB_MIRROR_TOKEN'
+      token-source: openbao
       strip-paths: ['CLAUDE.md', '.gitsigners', '.gitsigners.d', '.gitlab', 'renovate.json', '.mise.toml', 'lefthook.yml']
       keep-tags: 'v*'
       prune: 'true'
       rules-config:
-        - if: $GITHUB_MIRROR_TOKEN == null
-          when: never
         # push, web and api: a run started by hand on main mirrors too, as
-        # in pinup - so a token set after a release can catch the mirror up
-        # without a commit.
+        # in pinup - so the mirror can catch up after a release without a
+        # commit.
         - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && ($CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api")
 
   # The GitHub release, with the binaries this pipeline built and the
@@ -117,7 +115,7 @@ include:
     inputs:
       stage: .post
       release-target: 'ohartwig/pod-cert-signer'
-      release-token-var: 'GITHUB_MIRROR_TOKEN'
+      token-source: openbao
       release-tag: 'v${RELEASE_VERSION}'
       assets: ['dist/pod-cert-signer-*', 'dist/SHA256SUMS', 'dist/SHA256SUMS.sig']
       notes-from-report: 'release-report.json'
@@ -129,8 +127,6 @@ include:
         - job: sign:artifact:dist/SHA256SUMS
           optional: true
       rules-config:
-        - if: $GITHUB_MIRROR_TOKEN == null
-          when: never
         - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
       additional-script-begin: '[ "$RELEASE_STATUS" = "release" ] || { echo "skip: ${RELEASE_STATUS:-unknown}"; exit 0; }'
 
