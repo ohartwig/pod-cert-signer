@@ -124,7 +124,11 @@ jobs:
           for f in $want; do
             test -s "dist/$f" || { echo "::error::the release carries no $f"; exit 1; }
           done
+          # The key is ECDSA P-384 (AWS KMS), and KMS signs its SHA-384
+          # digest; cosign assumes SHA-256 for a key file unless told. Every
+          # run since the P-384 key (v0.5.6, 2026-12-10) failed on that alone.
           cosign verify-blob --key cosign.pub --insecure-ignore-tlog=true \
+            --signature-digest-algorithm sha384 \
             --signature dist/SHA256SUMS.sig dist/SHA256SUMS \
             || { echo "::error::SHA256SUMS of $TAG does not verify against cosign.pub - not packaging"; exit 1; }
           ( cd dist && sha256sum -c --ignore-missing SHA256SUMS )
