@@ -1,3 +1,9 @@
+## [0.5.18](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.17...v0.5.18) (2026-12-16)
+
+### :bug: Fixes
+
+* **images:** verify the release signature over SHA-384 ([68a4bc1](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/68a4bc15d0e74dba853b43e6769bcb85dec1b36e))
+
 ## [0.5.17](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.16...v0.5.17) (2026-12-16)
 
 ### :repeat: Continuous Integrations
