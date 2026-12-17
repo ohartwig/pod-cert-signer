@@ -1,3 +1,14 @@
+## [0.5.20](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.19...v0.5.20) (2026-12-17)
+
+### :bug: Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([6848a9a](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/6848a9aec5f4d9c3f24f14587524bd374a4140b5))
+
+### :repeat: Continuous Integrations
+
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to f0d677a ([454c705](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/454c7050560dac3a71b71e38314ba28a5249365b))
+* GitHub tokens for mirror and release from OpenBao ([ae73b16](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/ae73b16c0a3dc1eefdfbc05b66e59b702d365d08))
+
 ## [0.5.19](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.18...v0.5.19) (2026-12-16)
 
 ### :repeat: Chores
