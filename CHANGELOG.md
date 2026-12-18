@@ -1,3 +1,13 @@
+## [0.5.24](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.23...v0.5.24) (2026-12-18)
+
+### :bug: Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([6993ebf](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/6993ebf967cb18800a454d7372cea282ccf8ee7d))
+
+### :repeat: Chores
+
+* **deps:** update registry.opensuse.org/opensuse/tumbleweed:latest docker digest to 8b4f9a9 ([6d434b3](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/6d434b317865a15d044dd86bfbbc9248e0ef2857))
+
 ## [0.5.23](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.22...v0.5.23) (2026-12-18)
 
 ### :repeat: Chores
