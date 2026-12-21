@@ -1,3 +1,13 @@
+## [0.5.31](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.30...v0.5.31) (2026-12-21)
+
+### :repeat: Continuous Integrations
+
+* make security scanning a gate on this Tier A repository (I-804) ([e7415b3](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/e7415b3639bbe111bcdc1f6d0f76efa3944ba429))
+
+### :repeat: Chores
+
+* **deps:** update registry.opensuse.org/opensuse/tumbleweed:latest docker digest to 4c0a825 ([7e049f8](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/7e049f84bd41870c7b3ec0965625f917856b30ac))
+
 ## [0.5.30](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.29...v0.5.30) (2026-12-21)
 
 ### :repeat: Chores
