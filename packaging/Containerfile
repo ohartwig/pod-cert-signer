@@ -29,7 +29,7 @@ ARG TARGETARCH
 # the packages' scriptlets, generates /var/lib/ca-certificates/ca-bundle.pem
 # from it; no package owns that file, hence the check.
 RUN zypper --non-interactive install --no-recommends ca-certificates ca-certificates-mozilla \
- && zypper --non-interactive clean --all \
+ && zypper clean --all \
  && test -s /var/lib/ca-certificates/ca-bundle.pem
 
 COPY dist/pod-cert-signer-linux-${TARGETARCH} /usr/local/bin/pod-cert-signer
