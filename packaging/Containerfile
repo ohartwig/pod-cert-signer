@@ -20,7 +20,7 @@
 # This layout replaced Chainguard's wolfi-base in !356 (2026-11-05). That
 # change was typed build(image), which releases nothing, so the image stayed
 # unpublished until a fix(image) commit cut the next release.
-FROM registry.opensuse.org/opensuse/tumbleweed:latest@sha256:4c0a825daac4ad1aff43f78e19ded3562b6af36f31548a97b91794dcc150ada7 AS build
+FROM registry.opensuse.org/opensuse/tumbleweed:latest@sha256:fcdf1e8318225c281eb63f20891b987762f142de8b6cf7d48004c4e4c050896f AS build
 
 # Set by BuildKit for each leg of a multi-platform build.
 ARG TARGETARCH
