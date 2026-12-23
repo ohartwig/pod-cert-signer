@@ -1,3 +1,9 @@
+## [0.5.37](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.36...v0.5.37) (2026-12-23)
+
+### :bug: Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([ef7b58c](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/ef7b58c6520e11ebecb1083dec7a82d732d23691))
+
 ## [0.5.36](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.35...v0.5.36) (2026-12-23)
 
 ### :repeat: Chores
