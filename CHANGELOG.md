@@ -1,3 +1,13 @@
+## [0.5.40](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.39...v0.5.40) (2026-12-25)
+
+### :repeat: Continuous Integrations
+
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to b1e4981 ([729be1a](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/729be1a052e69d3983cec66a20bc58a74848d3b1))
+
+### :repeat: Chores
+
+* **deps:** update registry.opensuse.org/opensuse/tumbleweed:latest docker digest to 7145a44 ([1937c53](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/1937c538f0f120c3d157c0f1ad7c1d875b999b70))
+
 ## [0.5.39](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.38...v0.5.39) (2026-12-24)
 
 ### :repeat: Chores
