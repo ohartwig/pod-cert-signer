@@ -201,7 +201,7 @@ upload:package-registry:
     - build:binaries
     - job: sign:artifact:dist/SHA256SUMS
       optional: true
-  image: registry.ole-hartwig.eu/devops/images/curl:8.21@sha256:b1e4981277d9f8ec302ca282d4bf07de5c300ce53b3885ba5b192071de396d40
+  image: registry.ole-hartwig.eu/devops/images/curl:8.21@sha256:e8a18d3e9fe8309087a43ee638531d820470d32a3003e10de1d11c5de7a24ce7
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
   variables:
