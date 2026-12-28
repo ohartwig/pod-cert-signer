@@ -1,3 +1,9 @@
+## [0.5.50](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.49...v0.5.50) (2026-12-28)
+
+### :repeat: Chores
+
+* **deps:** update registry.opensuse.org/opensuse/tumbleweed:latest docker digest to 401df25 ([7e97c8e](https://git.ole-hartwig.eu/devops/pod-cert-signer/commit/7e97c8e00e843d92f22f95df117faae236533e1b))
+
 ## [0.5.49](https://git.ole-hartwig.eu/devops/pod-cert-signer/compare/v0.5.48...v0.5.49) (2026-12-28)
 
 ### :repeat: Chores
